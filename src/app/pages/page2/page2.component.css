@@ -1,0 +1,65 @@
+/* Component specific styles */
+.primary-button-wrapper {
+  margin-top: 100px;
+}
+
+.nav-tabs {
+  border-bottom: 2px solid #dee2e6;
+}
+
+.nav-link {
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: #495057;
+  transition: all 0.3s ease;
+}
+
+.nav-link:hover {
+  color: #007bff;
+  border-bottom-color: #007bff;
+}
+
+.nav-link.active {
+  color: #007bff;
+  border-bottom-color: #007bff;
+  background-color: transparent;
+}
+
+.tab-content {
+  border: 1px solid #dee2e6;
+  border-top: none;
+  background-color: #f8f9fa;
+}
+
+.fixed-height-content {
+  height: 300px;
+  overflow-y: auto;
+  background-color: white;
+}
+
+.fixed-height-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.fixed-height-content::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+.fixed-height-content::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+.fixed-height-content::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  color: #0056b3;
+  text-decoration: underline;
+}

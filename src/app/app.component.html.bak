@@ -1,0 +1,148 @@
+<div class="container">
+  <div class="row">
+    <div class="col-12">
+      <h1 class="mb-4">{{ title }}</h1>
+      
+      <!-- Primary Button -->
+      <div class="d-inline-block me-4">
+        <button type="button" class="btn btn-primary btn-lg">
+          Primary Button
+        </button>
+      </div>
+      
+      <!-- Tabs Component -->
+      <div class="d-inline-block">
+        <ul class="nav nav-tabs" id="myTab" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button 
+              class="nav-link" 
+              [class.active]="activeTab === 'tab1'"
+              id="tab1-tab" 
+              type="button" 
+              role="tab" 
+              aria-controls="tab1" 
+              (click)="setActiveTab('tab1')">
+              Tab 1
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button 
+              class="nav-link" 
+              [class.active]="activeTab === 'tab2'"
+              id="tab2-tab" 
+              type="button" 
+              role="tab" 
+              aria-controls="tab2" 
+              (click)="setActiveTab('tab2')">
+              Tab 2
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button 
+              class="nav-link" 
+              [class.active]="activeTab === 'tab3'"
+              id="tab3-tab" 
+              type="button" 
+              role="tab" 
+              aria-controls="tab3" 
+              (click)="setActiveTab('tab3')">
+              Tab 3
+            </button>
+          </li>
+        </ul>
+        
+        <div class="tab-content" id="myTabContent">
+          <!-- Tab 1 Content -->
+          <div class="tab-pane fade fixed-height-content" 
+               [class.show]="activeTab === 'tab1'" 
+               [class.active]="activeTab === 'tab1'" 
+               id="tab1" 
+               role="tabpanel" 
+               aria-labelledby="tab1-tab">
+            <div class="p-3">
+              <!-- <h5>Tab 1 Content</h5>
+              <p class="mb-3">This is the content for the first tab.</p>
+              
+              
+              <a href="#" class="d-block mb-2">Link 1 for Tab 1</a>
+              <a href="#" class="d-block mb-3">Link 2 for Tab 1</a>
+              
+              
+              <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+              <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+              <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+              <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+              <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.</p>
+              <p>Scroll down to see the hidden button!</p>
+              <p>Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit.</p>
+              <p>Sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.</p>
+              
+              
+              <button type="button" class="btn btn-success mt-4">Tab 1 Action</button> -->
+            </div>
+          </div>
+          
+          <!-- Tab 2 Content -->
+          <div class="tab-pane fade fixed-height-content" 
+               [class.show]="activeTab === 'tab2'" 
+               [class.active]="activeTab === 'tab2'" 
+               id="tab2" 
+               role="tabpanel" 
+               aria-labelledby="tab2-tab">
+            <div class="p-3">
+              <h5>Tab 2 Content</h5>
+              <p class="mb-3">This is the content for the second tab.</p>
+              
+              <!-- 2 Links -->
+              <a href="#" class="d-block mb-2">Link 1 for Tab 2</a>
+              <a href="#" class="d-block mb-3">Link 2 for Tab 2</a>
+              
+              <!-- Additional content to make it scrollable -->
+              <p>Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+              <p>Quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat duis aute irure.</p>
+              <p>Dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur excepteur sint.</p>
+              <p>Occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+              <p>Ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.</p>
+              <p>Continue scrolling to see the hidden button!</p>
+              <p>Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit sed quia.</p>
+              <p>Consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt neque porro.</p>
+              
+              <!-- Hidden Button at bottom -->
+              <button type="button" class="btn btn-info mt-4">Tab 2 Action</button>
+            </div>
+          </div>
+          
+          <!-- Tab 3 Content -->
+          <div class="tab-pane fade fixed-height-content" 
+               [class.show]="activeTab === 'tab3'" 
+               [class.active]="activeTab === 'tab3'" 
+               id="tab3" 
+               role="tabpanel" 
+               aria-labelledby="tab3-tab">
+            <div class="p-3">
+              <h5>Tab 3 Content</h5>
+              <p class="mb-3">This is the content for the third tab.</p>
+              
+              <!-- 2 Links -->
+              <a href="#" class="d-block mb-2">Link 1 for Tab 3</a>
+              <a href="#" class="d-block mb-3">Link 2 for Tab 3</a>
+              
+              <!-- Additional content to make it scrollable -->
+              <p>Tempor incididunt ut labore et dolore magna aliqua ut enim ad minim veniam quis nostrud.</p>
+              <p>Exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat duis aute irure dolor.</p>
+              <p>In reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur excepteur.</p>
+              <p>Sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id.</p>
+              <p>Est laborum sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium.</p>
+              <p>Scroll down to reveal the final hidden button!</p>
+              <p>Et quasi architecto beatae vitae dicta sunt explicabo nemo enim ipsam voluptatem.</p>
+              <p>Quia voluptas sit aspernatur aut odit aut fugit sed quia consequuntur magni dolores.</p>
+              
+              <!-- Hidden Button at bottom -->
+              <button type="button" class="btn btn-warning mt-4">Tab 3 Action</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

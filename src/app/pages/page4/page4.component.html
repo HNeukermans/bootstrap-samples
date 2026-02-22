@@ -1,0 +1,81 @@
+<div class="container">
+  <div class="row">
+    <div class="col-12">
+      <h1 class="mb-4">{{ title }}</h1>
+      
+      <div class="card">
+        <div class="card-body">
+          <ngx-datatable
+            class="bootstrap"
+            [rows]="rows"
+            [columnMode]="'force'"
+            [headerHeight]="50"
+            [footerHeight]="50"
+            [rowHeight]="'auto'"
+            [limit]="5"
+            [scrollbarH]="true"
+            [externalPaging]="false">
+            
+            <!-- Custom Row Template -->
+            <ngx-datatable-row-detail [rowHeight]="100">
+              <ng-template let-row="row" ngx-datatable-row-detail-template>
+                <div class="row-detail">
+                  <div class="d-flex align-items-center p-3">
+                    <!-- Image -->
+                    <div class="me-3">
+                      <img [src]="row.image" alt="thumbnail" class="thumbnail-image">
+                    </div>
+                    
+                    <!-- Content -->
+                    <div class="flex-grow-1">
+                      <!-- Blue Title as Anchor -->
+                      <a href="javascript:void(0)" 
+                         class="title-link" 
+                         (click)="onTitleClick(row)">
+                        {{ row.title }}
+                      </a>
+                      
+                      <!-- Grey Subtitle -->
+                      <div class="subtitle">
+                        {{ row.subtitle }}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </ng-template>
+            </ngx-datatable-row-detail>
+            
+            <!-- Single Column to Display Custom Content -->
+            <ngx-datatable-column 
+              name="Items" 
+              [flexGrow]="1">
+              <ng-template let-row="row" ngx-datatable-cell-template>
+                <div class="d-flex align-items-center">
+                  <!-- Image -->
+                  <div class="me-3">
+                    <img [src]="row.image" alt="thumbnail" class="thumbnail-image">
+                  </div>
+                  
+                  <!-- Content -->
+                  <div class="flex-grow-1">
+                    <!-- Blue Title as Anchor -->
+                    <a href="javascript:void(0)" 
+                       class="title-link" 
+                       (click)="onTitleClick(row)">
+                      {{ row.title }}
+                    </a>
+                    
+                    <!-- Grey Subtitle -->
+                    <div class="subtitle">
+                      {{ row.subtitle }}
+                    </div>
+                  </div>
+                </div>
+              </ng-template>
+            </ngx-datatable-column>
+          </ngx-datatable>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

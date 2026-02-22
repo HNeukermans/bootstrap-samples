@@ -1,0 +1,91 @@
+<div class="container">
+  <div class="row">
+    <div class="col-12">
+      <h1 class="mb-4">{{ title }}</h1>
+      
+      <div class="card" style="max-width: 500px;">
+        <div class="card-body">
+          <h5 class="card-title">Custom Dropdown</h5>
+          
+          <!-- Custom Dropdown with Search -->
+          <div class="mb-3">
+            <label class="form-label">Choose from the list:</label>
+            
+            <div class="custom-dropdown">
+              <!-- Selected Value Display -->
+              <button 
+                type="button" 
+                class="form-select text-start" 
+                (click)="toggleDropdown()"
+                [class.active]="isDropdownOpen">
+                {{ selectedLabel }}
+                <span class="dropdown-arrow">▼</span>
+              </button>
+              
+              <!-- Dropdown Menu -->
+              <div class="dropdown-menu" [class.show]="isDropdownOpen">
+                <!-- Search Input -->
+                <!-- <div class="dropdown-search">
+                  <input 
+                    type="text" 
+                    class="form-control form-control-sm" 
+                    placeholder="Search..." 
+                    [(ngModel)]="searchTerm"
+                    (blur)="closeDropdown()"
+                    #searchInput>
+                </div> -->
+                
+                <!-- Options List -->
+                <div class="dropdown-options">
+                  <button 
+                    *ngFor="let option of filteredOptions" 
+                    type="button"
+                    class="dropdown-item" 
+                    [class.active]="selectedOption === option.value"
+                    (mousedown)="selectOption(option.value)">
+                    {{ option.label }}
+                  </button>
+                  
+                  <!-- No Results Message -->
+                  <div *ngIf="filteredOptions.length === 0" class="dropdown-item disabled">
+                    No results found
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Display Selected Value -->
+          <div *ngIf="selectedOption" class="alert alert-success">
+            <strong>Selected:</strong> {{ selectedLabel }} ({{ selectedOption }})
+          </div>
+        </div>
+      </div>
+
+      <!-- ng-select Combobox -->
+      <div class="card mt-4" style="max-width: 500px;">
+        <div class="card-body">
+          <h5 class="card-title">ng-select Combobox</h5>
+          
+          <div class="mb-3">
+            <label class="form-label">Choose from the list:</label>
+            <ng-select 
+              [(ngModel)]="selectedNgOption"
+              [items]="options"
+              bindLabel="label"
+              bindValue="value"
+              placeholder="Select an option..."
+              [clearable]="false"
+              [searchable]="false">
+            </ng-select>
+          </div>
+          
+          <!-- Display Selected Value -->
+          <!-- <div *ngIf="selectedNgOption" class="alert alert-info">
+            <strong>Selected:</strong> {{ selectedNgOption }}
+          </div>
+        </div> -->
+      </div>
+    </div>
+  </div>
+</div>

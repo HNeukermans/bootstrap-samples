@@ -1,0 +1,51 @@
+/* Page 5 specific styles */
+.card {
+  margin-top: 2rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Modal customizations */
+:host ::ng-deep .modal-content {
+  border-radius: 0.5rem;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+:host ::ng-deep .modal-header {
+  background-color: #f8f9fa;
+  border-bottom: 2px solid #dee2e6;
+  padding: 1.5rem;
+}
+
+:host ::ng-deep .modal-title {
+  font-weight: 600;
+  color: #212529;
+}
+
+:host ::ng-deep .modal-body {
+  padding: 2rem;
+  line-height: 1.6;
+}
+
+:host ::ng-deep .modal-body h5 {
+  color: #007bff;
+  margin-bottom: 1rem;
+}
+
+:host ::ng-deep .modal-footer {
+  background-color: #f8f9fa;
+  border-top: 2px solid #dee2e6;
+  padding: 1rem 1.5rem;
+}
+
+:host ::ng-deep .btn-close {
+  background: transparent;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 0;
+  margin: 0;
+}
+
+:host ::ng-deep .btn-close:hover {
+  opacity: 0.7;
+}

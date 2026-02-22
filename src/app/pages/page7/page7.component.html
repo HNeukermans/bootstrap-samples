@@ -1,0 +1,86 @@
+<div class="container">
+  <div class="row">
+    <div class="col-12">
+      <h1 class="mb-4">{{ title }}</h1>
+      
+      <div class="card" style="max-width: 600px;">
+        <div class="card-body">
+          <h5 class="card-title mb-4">User Information Form</h5>
+          
+          <form #userForm="ngForm" (ngSubmit)="onSubmit()">
+            <!-- First Name -->
+            <div class="mb-3">
+              <label for="firstName" class="form-label">First Name</label>
+              <input 
+                type="text" 
+                class="form-control" 
+                id="firstName" 
+                name="firstName"
+                [(ngModel)]="formData.firstName"
+                required
+                placeholder="Enter first name">
+            </div>
+
+            <!-- Last Name -->
+            <div class="mb-3">
+              <label for="lastName" class="form-label">Last Name</label>
+              <input 
+                type="text" 
+                class="form-control" 
+                id="lastName" 
+                name="lastName"
+                [(ngModel)]="formData.lastName"
+                required
+                placeholder="Enter last name">
+            </div>
+
+            <!-- Gender -->
+            <div class="mb-3">
+              <label for="gender" class="form-label">Gender</label>
+              <select 
+                class="form-select" 
+                id="gender" 
+                name="gender"
+                [(ngModel)]="formData.gender">
+                <option *ngFor="let option of genderOptions" [value]="option.value">
+                  {{ option.label }}
+                </option>
+              </select>
+            </div>
+
+            <!-- Has Job -->
+            <div class="mb-3 form-check">
+              <input 
+                type="checkbox" 
+                class="form-check-input" 
+                id="hasJob" 
+                name="hasJob"
+                [(ngModel)]="formData.hasJob">
+              <label class="form-check-label" for="hasJob">
+                Has Job
+              </label>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="d-grid gap-2">
+              <button type="submit" class="btn btn-primary btn-lg">
+                Submit
+              </button>
+            </div>
+          </form>
+
+          <!-- Display Form Data (for debugging) -->
+          <div class="mt-4 p-3 bg-light border rounded" *ngIf="formData.firstName || formData.lastName">
+            <h6 class="mb-2">Current Form Values:</h6>
+            <small class="text-muted">
+              <strong>First Name:</strong> {{ formData.firstName || '(empty)' }}<br>
+              <strong>Last Name:</strong> {{ formData.lastName || '(empty)' }}<br>
+              <strong>Gender:</strong> {{ formData.gender }}<br>
+              <strong>Has Job:</strong> {{ formData.hasJob ? 'Yes' : 'No' }}
+            </small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

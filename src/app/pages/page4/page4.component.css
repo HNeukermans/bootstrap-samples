@@ -1,0 +1,72 @@
+/* Page 4 specific styles */
+.card {
+  margin-top: 2rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Thumbnail Image */
+.thumbnail-image {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Title Link */
+.title-link {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #007bff;
+  text-decoration: none;
+  display: block;
+  margin-bottom: 0.25rem;
+  transition: color 0.2s;
+}
+
+.title-link:hover {
+  color: #0056b3;
+  text-decoration: underline;
+}
+
+/* Subtitle */
+.subtitle {
+  font-size: 0.9rem;
+  color: #6c757d;
+  line-height: 1.4;
+}
+
+/* Datatable Custom Styles */
+:host ::ng-deep .ngx-datatable.bootstrap {
+  box-shadow: none;
+  font-size: 14px;
+}
+
+:host ::ng-deep .ngx-datatable.bootstrap .datatable-header {
+  background-color: #f8f9fa;
+  border-bottom: 2px solid #dee2e6;
+}
+
+:host ::ng-deep .ngx-datatable.bootstrap .datatable-header .datatable-header-cell {
+  font-weight: 600;
+  color: #495057;
+  padding: 1rem;
+}
+
+:host ::ng-deep .ngx-datatable.bootstrap .datatable-body .datatable-body-row {
+  border-bottom: 1px solid #e9ecef;
+  transition: background-color 0.2s;
+}
+
+:host ::ng-deep .ngx-datatable.bootstrap .datatable-body .datatable-body-row:hover {
+  background-color: #f8f9fa;
+}
+
+:host ::ng-deep .ngx-datatable.bootstrap .datatable-body .datatable-body-cell {
+  padding: 1rem;
+}
+
+/* Remove default cell padding for custom template */
+:host ::ng-deep .ngx-datatable.bootstrap .datatable-body-cell-label {
+  width: 100%;
+}
