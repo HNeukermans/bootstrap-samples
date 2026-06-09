@@ -1,0 +1,180 @@
+<div class="container mt-4">
+  <div class="row">
+    <div class="col-12">
+      <h1 class="mb-4">{{ title }}</h1>
+      
+      <div class="card mb-4">
+        <div class="card-body">
+          <h5 class="card-title">Context-Aware Query Builder</h5>
+          <p class="card-text">
+            Type queries like: <code>status=active AND city=Seattle</code>
+            <br>
+            The search box provides smart suggestions based on cursor position!
+          </p>
+          
+          <!-- Smart Search Input -->
+          <div class="smart-search-container position-relative">
+            <div class="input-group mb-3">
+              <input 
+                #searchInput
+                type="text" 
+                class="form-control form-control-lg"
+                [(ngModel)]="query"
+                (input)="onInput($event)"
+                (keydown)="onKeyDown($event)"
+                (blur)="closeSuggestions()"
+                placeholder="e.g., status=active AND city=Seattle"
+                autocomplete="off">
+              <button 
+                class="btn btn-primary" 
+                type="button"
+                (click)="executeSearch()">
+                <i class="bi bi-search"></i> Search
+              </button>
+              <button 
+                class="btn btn-outline-secondary" 
+                type="button"
+                (click)="clearSearch()"
+                *ngIf="query">
+                <i class="bi bi-x-circle"></i> Clear
+              </button>
+            </div>
+            
+            <!-- Suggestions Dropdown -->
+            <div class="suggestions-dropdown" *ngIf="suggestions.length > 0">
+              <div 
+                *ngFor="let suggestion of suggestions; let i = index"
+                class="suggestion-item"
+                [class.active]="i === selectedIndex"
+                [class.property]="suggestion.type === 'property'"
+                [class.value]="suggestion.type === 'value'"
+                [class.logical]="suggestion.type === 'logical'"
+                (mousedown)="selectSuggestion(suggestion)"
+                (mouseenter)="selectedIndex = i">
+                <div class="suggestion-content">
+                  <div class="d-flex align-items-center">
+                    <span class="suggestion-icon me-2" *ngIf="suggestion.type === 'property'">
+                      <i class="bi bi-tag"></i>
+                    </span>
+                    <span class="suggestion-icon me-2" *ngIf="suggestion.type === 'value'">
+                      <i class="bi bi-quote"></i>
+                    </span>
+                    <span class="suggestion-icon me-2" *ngIf="suggestion.type === 'logical'">
+                      <i class="bi bi-link-45deg"></i>
+                    </span>
+                    <strong>{{ suggestion.label }}</strong>
+                  </div>
+                  <small class="text-muted" *ngIf="suggestion.description">
+                    {{ suggestion.description }}
+                  </small>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Help Text -->
+          <div class="alert alert-info">
+            <strong>💡 How to use:</strong>
+            <ul class="mb-0 mt-2">
+              <li>Start typing a property name (e.g., "status", "city")</li>
+              <li>After selecting a property, type <code>=</code> to see value suggestions</li>
+              <li>After a complete <code>property=value</code> pair, add AND or OR</li>
+              <li>Use arrow keys to navigate suggestions, Enter to select</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Available Properties Reference -->
+      <div class="card mb-4">
+        <div class="card-header">
+          <h5 class="mb-0">Available Search Properties</h5>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-4 mb-2" *ngFor="let prop of propertyDefinitions">
+              <div class="property-card p-2 border rounded">
+                <strong class="text-primary">{{ prop.name }}</strong>
+                <small class="d-block text-muted">{{ prop.description }}</small>
+                <span class="badge bg-secondary mt-1">{{ prop.type }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Search Results -->
+      <div class="card" *ngIf="showResults">
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <h5 class="mb-0">Search Results</h5>
+          <span class="badge bg-primary">{{ filteredData.length }} results</span>
+        </div>
+        <div class="card-body">
+          <div *ngIf="filteredData.length === 0" class="alert alert-warning">
+            No results found matching your query.
+          </div>
+          
+          <div class="table-responsive" *ngIf="filteredData.length > 0">
+            <table class="table table-striped table-hover">
+              <thead>
+                <tr>
+                  <th>Status</th>
+                  <th>City</th>
+                  <th>Country</th>
+                  <th>Age</th>
+                  <th>Department</th>
+                  <th>Role</th>
+                  <th>Experience</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let item of filteredData">
+                  <td>
+                    <span class="badge" 
+                          [class.bg-success]="item['status'] === 'active'"
+                          [class.bg-danger]="item['status'] === 'inactive'"
+                          [class.bg-warning]="item['status'] === 'pending'">
+                      {{ item['status'] }}
+                    </span>
+                  </td>
+                  <td>{{ item['city'] }}</td>
+                  <td>{{ item['country'] }}</td>
+                  <td>{{ item['age'] }}</td>
+                  <td>{{ item['department'] }}</td>
+                  <td>{{ item['role'] }}</td>
+                  <td>{{ item['experience'] }} years</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Example Queries -->
+      <div class="card mt-4">
+        <div class="card-header">
+          <h5 class="mb-0">Example Queries</h5>
+        </div>
+        <div class="card-body">
+          <div class="d-flex flex-wrap gap-2">
+            <button class="btn btn-outline-primary btn-sm" (click)="query = 'status=active'; executeSearch()">
+              status=active
+            </button>
+            <button class="btn btn-outline-primary btn-sm" (click)="query = 'country=USA AND status=active'; executeSearch()">
+              country=USA AND status=active
+            </button>
+            <button class="btn btn-outline-primary btn-sm" (click)="query = 'department=Engineering AND city=Seattle'; executeSearch()">
+              department=Engineering AND city=Seattle
+            </button>
+            <button class="btn btn-outline-primary btn-sm" (click)="query = 'status=active OR status=pending'; executeSearch()">
+              status=active OR status=pending
+            </button>
+            <button class="btn btn-outline-primary btn-sm" (click)="query = 'country=USA AND department=Engineering'; executeSearch()">
+              country=USA AND department=Engineering
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

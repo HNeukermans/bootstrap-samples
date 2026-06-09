@@ -1,0 +1,203 @@
+<div class="container mt-4">
+  <div class="row">
+    <div class="col-12">
+      <h1 class="mb-4">{{ title }}</h1>
+      
+      <div class="card mb-4">
+        <div class="card-body">
+          <h5 class="card-title">Compose Email Invitation Title</h5>
+          <p class="card-text">
+            Start typing and get suggestions from pre-defined titles and your previously used titles.
+            Your custom titles are automatically saved for future use!
+          </p>
+          
+          <!-- Autosuggestion Input -->
+          <div class="autosuggestion-container position-relative">
+            <label for="emailTitleInput" class="form-label fw-bold">Email Title</label>
+            <div class="input-group mb-3">
+              <span class="input-group-text">
+                <i class="bi bi-envelope"></i>
+              </span>
+              <input 
+                #titleInput
+                id="emailTitleInput"
+                type="text" 
+                class="form-control form-control-lg"
+                [(ngModel)]="emailTitle"
+                (input)="onInput()"
+                (keydown)="onKeyDown($event)"
+                (blur)="closeSuggestions()"
+                (focus)="onInput()"
+                placeholder="Type your invitation title..."
+                autocomplete="off"
+                data-lpignore="true"
+                data-form-type="other"
+                data-1p-ignore="true">
+              <button 
+                class="btn btn-success" 
+                type="button"
+                (click)="saveTitle()"
+                [disabled]="!emailTitle.trim()">
+                <i class="bi bi-save"></i> Save
+              </button>
+              <button 
+                class="btn btn-outline-secondary" 
+                type="button"
+                (click)="clearTitle()"
+                *ngIf="emailTitle">
+                <i class="bi bi-x-circle"></i>
+              </button>
+            </div>
+            
+            <!-- Suggestions Dropdown -->
+            <div class="suggestions-dropdown" *ngIf="showSuggestions && suggestions.length > 0">
+              <!-- Recent Suggestions (Top 3) -->
+              <div *ngIf="recentSuggestions.length > 0">
+                <div class="suggestions-section-header">
+                  <i class="bi bi-clock-history me-1"></i>
+                  <small>Recently Used</small>
+                </div>
+                <div 
+                  *ngFor="let suggestion of recentSuggestions; let i = index"
+                  class="suggestion-item recent-suggestion"
+                  [class.active]="i === selectedIndex"
+                  (mousedown)="selectSuggestion(suggestion)"
+                  (mouseenter)="selectedIndex = i">
+                  <i class="bi bi-star-fill me-2 text-warning"></i>
+                  <span>{{ suggestion }}</span>
+                </div>
+              </div>
+              
+              <!-- Separator -->
+              <div class="suggestions-separator" *ngIf="recentSuggestions.length > 0 && otherSuggestions.length > 0"></div>
+              
+              <!-- Other Suggestions -->
+              <div *ngIf="otherSuggestions.length > 0">
+                <div class="suggestions-section-header" *ngIf="recentSuggestions.length > 0">
+                  <i class="bi bi-collection me-1"></i>
+                  <small>More Suggestions</small>
+                </div>
+                <div 
+                  *ngFor="let suggestion of otherSuggestions; let i = index"
+                  class="suggestion-item"
+                  [class.active]="(i + recentSuggestions.length) === selectedIndex"
+                  (mousedown)="selectSuggestion(suggestion)"
+                  (mouseenter)="selectedIndex = i + recentSuggestions.length">
+                  <i class="bi bi-chat-left-quote me-2 text-muted"></i>
+                  <span>{{ suggestion }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Help Text -->
+          <div class="alert alert-info">
+            <strong>💡 Tips:</strong>
+            <ul class="mb-0 mt-2">
+              <li>Type to see matching suggestions from defaults and your saved titles</li>
+              <li>Use arrow keys to navigate, Enter to select</li>
+              <li>Press Enter or click Save to save a new custom title</li>
+              <li>Your custom titles are stored locally and persist across sessions</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Preview Section -->
+      <div class="card mb-4" *ngIf="emailTitle">
+        <div class="card-header bg-primary text-white">
+          <h5 class="mb-0">
+            <i class="bi bi-eye"></i> Email Preview
+          </h5>
+        </div>
+        <div class="card-body">
+          <div class="email-preview">
+            <div class="mb-3">
+              <strong>Subject:</strong> {{ emailTitle }}
+            </div>
+            <div class="border-top pt-3 text-muted">
+              <p>Dear Guest,</p>
+              <p>{{ emailTitle }}</p>
+              <p>We look forward to seeing you there!</p>
+              <p>Best regards,<br>The Event Team</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Custom Titles Management -->
+      <div class="card mb-4">
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <h5 class="mb-0">
+            <i class="bi bi-bookmarks"></i> Your Saved Titles
+          </h5>
+          <button 
+            class="btn btn-sm btn-outline-danger" 
+            (click)="resetToDefaults()"
+            *ngIf="getCustomTitles().length > 0">
+            <i class="bi bi-arrow-counterclockwise"></i> Reset to Defaults
+          </button>
+        </div>
+        <div class="card-body">
+          <div *ngIf="getCustomTitles().length === 0" class="text-muted text-center py-4">
+            <i class="bi bi-inbox" style="font-size: 3rem;"></i>
+            <p class="mt-2">No custom titles saved yet. Type a new title and click Save!</p>
+          </div>
+          
+          <div *ngIf="getCustomTitles().length > 0">
+            <p class="text-muted small mb-3">
+              You have {{ getCustomTitles().length }} custom title(s). Click to use or delete.
+            </p>
+            
+            <div class="list-group">
+              <div 
+                *ngFor="let template of getCustomTitles()"
+                class="list-group-item d-flex justify-content-between align-items-center">
+                <div class="flex-grow-1" (click)="emailTitle = template.title" style="cursor: pointer;">
+                  <div class="fw-bold">{{ template.title }}</div>
+                  <small class="text-muted">
+                    <i class="bi bi-graph-up"></i> Used {{ template.useCount }} time{{ template.useCount !== 1 ? 's' : '' }}
+                    <span *ngIf="template.lastUsed" class="ms-2">
+                      <i class="bi bi-clock"></i> Last used: {{ template.lastUsed | date: 'short' }}
+                    </span>
+                  </small>
+                </div>
+                <button 
+                  class="btn btn-sm btn-outline-danger"
+                  (click)="deleteCustomTitle(template.title)"
+                  title="Delete this title">
+                  <i class="bi bi-trash"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Default Templates Reference -->
+      <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0">
+            <i class="bi bi-collection"></i> Available Default Templates
+          </h5>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-6 mb-2" *ngFor="let defaultTitle of defaultTitles.slice(0, 10)">
+              <div 
+                class="default-title-card p-2 border rounded d-flex align-items-center"
+                (click)="emailTitle = defaultTitle"
+                style="cursor: pointer;">
+                <i class="bi bi-chat-left-text text-primary me-2"></i>
+                <span>{{ defaultTitle }}</span>
+              </div>
+            </div>
+          </div>
+          <small class="text-muted mt-2 d-block">
+            Click any template to use it, or start typing to see all {{ defaultTitles.length }} default suggestions
+          </small>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

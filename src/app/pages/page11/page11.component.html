@@ -1,0 +1,188 @@
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-12">
+      <h1 class="mb-3 mt-3">{{ title }}</h1>
+
+      <!-- Search Bar -->
+      <div class="row mb-3">
+        <div class="col-md-4">
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-search"></i></span>
+            <input
+              type="text"
+              class="form-control"
+              placeholder="Search by name, email, department..."
+              [(ngModel)]="searchValue"
+              (keyup)="onSearch()">
+            <button class="btn btn-outline-secondary" type="button" *ngIf="searchValue" (click)="searchValue=''; onSearch()">
+              &times;
+            </button>
+          </div>
+        </div>
+        <div class="col-md-8 d-flex align-items-center">
+          <span class="text-muted small">{{ filteredRows.length }} of {{ rows.length }} records</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body p-0">
+          <ngx-datatable
+            class="bootstrap"
+            [rows]="filteredRows"
+            [columnMode]="'force'"
+            [headerHeight]="50"
+            [footerHeight]="50"
+            [rowHeight]="'auto'"
+            [limit]="10"
+            [scrollbarH]="true"
+            [externalPaging]="false"
+            [sortType]="'single'">
+
+            <!-- ID Column -->
+            <ngx-datatable-column name="ID" prop="id" [flexGrow]="0.4" [sortable]="true">
+              <ng-template let-value="value" ngx-datatable-cell-template>
+                <span class="text-muted small">{{ value }}</span>
+              </ng-template>
+            </ngx-datatable-column>
+
+            <!-- Name Column -->
+            <ngx-datatable-column name="Name" prop="name" [flexGrow]="1.5" [sortable]="true">
+              <ng-template let-row="row" let-value="value" ngx-datatable-cell-template>
+                <a href="javascript:void(0)" class="name-link" (click)="onEditClick(row, editTemplate)">{{ value }}</a>
+              </ng-template>
+            </ngx-datatable-column>
+
+            <!-- Email Column -->
+            <ngx-datatable-column name="Email" prop="email" [flexGrow]="2" [sortable]="true">
+              <ng-template let-value="value" ngx-datatable-cell-template>
+                <span class="text-muted small">{{ value }}</span>
+              </ng-template>
+            </ngx-datatable-column>
+
+            <!-- Department Column -->
+            <ngx-datatable-column name="Department" prop="department" [flexGrow]="1.2" [sortable]="true">
+              <ng-template let-value="value" ngx-datatable-cell-template>
+                <span class="dept-badge">{{ value }}</span>
+              </ng-template>
+            </ngx-datatable-column>
+
+            <!-- Role Column -->
+            <ngx-datatable-column name="Role" prop="role" [flexGrow]="1" [sortable]="true">
+            </ngx-datatable-column>
+
+            <!-- Status Column -->
+            <ngx-datatable-column name="Status" prop="status" [flexGrow]="0.8" [sortable]="true">
+              <ng-template let-value="value" ngx-datatable-cell-template>
+                <span [class]="getStatusClass(value)">{{ value }}</span>
+              </ng-template>
+            </ngx-datatable-column>
+
+            <!-- Actions Column -->
+            <ngx-datatable-column name="Actions" [flexGrow]="0.6" [sortable]="false">
+              <ng-template let-row="row" ngx-datatable-cell-template>
+                <button class="btn btn-sm btn-outline-primary" (click)="onEditClick(row, editTemplate)" title="Edit">
+                  Edit
+                </button>
+              </ng-template>
+            </ngx-datatable-column>
+
+          </ngx-datatable>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Edit Row Modal Template -->
+<ng-template #editTemplate>
+  <div class="modal-header">
+    <h4 class="modal-title pull-left">Edit Employee</h4>
+    <button type="button" class="btn-close close pull-right" aria-label="Close" (click)="closeModal()">
+      <span aria-hidden="true" class="visually-hidden">&times;</span>
+    </button>
+  </div>
+  <div class="modal-body">
+    <form #editForm="ngForm" novalidate>
+      <!-- Name -->
+      <div class="mb-3">
+        <label for="editName" class="form-label">Name <span class="text-danger">*</span></label>
+        <input
+          type="text"
+          class="form-control"
+          id="editName"
+          name="editName"
+          #editName="ngModel"
+          [(ngModel)]="editFormData.name"
+          required
+          [class.is-invalid]="editName.invalid && editName.touched"
+          placeholder="Enter name">
+        <div class="invalid-feedback" *ngIf="editName.invalid && editName.touched">
+          Name is required.
+        </div>
+      </div>
+
+      <!-- Email -->
+      <div class="mb-3">
+        <label for="editEmail" class="form-label">Email <span class="text-danger">*</span></label>
+        <input
+          type="email"
+          class="form-control"
+          id="editEmail"
+          name="editEmail"
+          #editEmail="ngModel"
+          [(ngModel)]="editFormData.email"
+          required
+          email
+          [class.is-invalid]="editEmail.invalid && editEmail.touched"
+          placeholder="Enter email">
+        <div class="invalid-feedback" *ngIf="editEmail.errors?.['required'] && editEmail.touched">
+          Email is required.
+        </div>
+        <div class="invalid-feedback" *ngIf="editEmail.errors?.['email'] && editEmail.touched">
+          Please enter a valid email address.
+        </div>
+      </div>
+
+      <!-- Department -->
+      <div class="mb-3">
+        <label for="editDepartment" class="form-label">Department</label>
+        <ng-select
+          inputId="editDepartment"
+          name="editDepartment"
+          [items]="departments"
+          [(ngModel)]="editFormData.department"
+          [clearable]="false">
+        </ng-select>
+      </div>
+
+      <!-- Role -->
+      <div class="mb-3">
+        <label for="editRole" class="form-label">Role</label>
+        <ng-select
+          inputId="editRole"
+          name="editRole"
+          [items]="roles"
+          [(ngModel)]="editFormData.role"
+          [clearable]="false">
+        </ng-select>
+      </div>
+
+      <!-- Status -->
+      <div class="mb-3">
+        <label for="editStatus" class="form-label">Status</label>
+        <ng-select
+          inputId="editStatus"
+          name="editStatus"
+          [items]="statuses"
+          [(ngModel)]="editFormData.status"
+          [clearable]="false">
+        </ng-select>
+      </div>
+    </form>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-secondary" (click)="closeModal()">Cancel</button>
+    <button type="button" class="btn btn-primary" (click)="onSave(editForm)">Save</button>
+  </div>
+</ng-template>

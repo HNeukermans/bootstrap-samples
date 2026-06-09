@@ -10,29 +10,81 @@
           <form #userForm="ngForm" (ngSubmit)="onSubmit()">
             <!-- First Name -->
             <div class="mb-3">
-              <label for="firstName" class="form-label">First Name</label>
+              <label for="firstName" class="form-label">First Name <span class="text-danger">*</span></label>
               <input 
                 type="text" 
                 class="form-control" 
                 id="firstName" 
                 name="firstName"
                 [(ngModel)]="formData.firstName"
+                #firstName="ngModel"
                 required
+                [class.is-invalid]="firstName.invalid && firstName.touched"
                 placeholder="Enter first name">
+              <div class="invalid-feedback">First name is required.</div>
             </div>
 
             <!-- Last Name -->
             <div class="mb-3">
-              <label for="lastName" class="form-label">Last Name</label>
+              <label for="lastName" class="form-label">Last Name <span class="text-danger">*</span></label>
               <input 
                 type="text" 
                 class="form-control" 
                 id="lastName" 
                 name="lastName"
                 [(ngModel)]="formData.lastName"
+                #lastName="ngModel"
                 required
+                [class.is-invalid]="lastName.invalid && lastName.touched"
                 placeholder="Enter last name">
+              <div class="invalid-feedback">Last name is required.</div>
             </div>
+
+            <!-- Email -->
+            <div class="mb-3">
+              <label for="email" class="form-label">Email <span class="text-danger">*</span></label>
+              <input 
+                type="email" 
+                class="form-control" 
+                id="email" 
+                name="email"
+                [(ngModel)]="formData.email"
+                #email="ngModel"
+                required
+                email
+                [class.is-invalid]="email.invalid && email.touched"
+                placeholder="Enter email">
+              <div class="invalid-feedback">
+                <span *ngIf="email.errors?.['required']">Email is required.</span>
+                <span *ngIf="email.errors?.['email']">Please enter a valid email address.</span>
+              </div>
+            </div>
+
+            <!-- Address -->
+            <!-- <div class="mb-3">
+              <label for="address" class="form-label">Address</label>
+              <input 
+                type="text" 
+                class="form-control" 
+                id="address" 
+                name="address"
+                [(ngModel)]="formData.address"
+                required
+                placeholder="Enter address">
+            </div> -->
+
+             <!-- City -->
+            <!-- <div class="mb-3">
+              <label for="city" class="form-label">City</label>
+              <input 
+                type="text" 
+                class="form-control" 
+                id="city" 
+                name="city"
+                [(ngModel)]="formData.city"
+                required
+                placeholder="Enter city">
+            </div> -->
 
             <!-- Gender -->
             <div class="mb-3">
@@ -48,6 +100,36 @@
               </select>
             </div>
 
+            <!-- Country (ng-select) -->
+            <div class="mb-3">
+              <label class="form-label">Country</label>
+              <ng-select 
+                [(ngModel)]="formData.country"
+                name="country"
+                [items]="countryOptions"
+                bindLabel="label"
+                bindValue="value"
+                placeholder="Select a country..."
+                [clearable]="true"
+                [searchable]="true">
+              </ng-select>
+            </div>
+
+            <!-- Profession (ng-select) -->
+            <div class="mb-3 ">
+              <label class="form-label">Profession</label>
+              <ng-select 
+                [(ngModel)]="formData.profession"
+                name="profession"
+                [items]="professionOptions"
+                bindLabel="label"
+                bindValue="value"
+                placeholder="Select a profession..."
+                [clearable]="true"
+                [searchable]="true">
+              </ng-select>
+            </div>
+
             <!-- Has Job -->
             <div class="mb-3 form-check">
               <input 
@@ -61,24 +143,27 @@
               </label>
             </div>
 
+            
+
             <!-- Submit Button -->
             <div class="d-grid gap-2">
-              <button type="submit" class="btn btn-primary btn-lg">
+              <button type="submit" class="btn btn-primary btn-lg" [disabled]="userForm.invalid">
                 Submit
               </button>
             </div>
           </form>
 
           <!-- Display Form Data (for debugging) -->
-          <div class="mt-4 p-3 bg-light border rounded" *ngIf="formData.firstName || formData.lastName">
+          <!-- <div class="mt-4 p-3 bg-light border rounded" *ngIf="formData.firstName || formData.lastName">
             <h6 class="mb-2">Current Form Values:</h6>
             <small class="text-muted">
               <strong>First Name:</strong> {{ formData.firstName || '(empty)' }}<br>
               <strong>Last Name:</strong> {{ formData.lastName || '(empty)' }}<br>
               <strong>Gender:</strong> {{ formData.gender }}<br>
+              <strong>Country:</strong> {{ formData.country || '(none selected)' }}<br>
               <strong>Has Job:</strong> {{ formData.hasJob ? 'Yes' : 'No' }}
             </small>
-          </div>
+          </div> -->
         </div>
       </div>
     </div>

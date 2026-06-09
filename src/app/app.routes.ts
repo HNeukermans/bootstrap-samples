@@ -6,6 +6,10 @@ import { Page4Component } from './pages/page4/page4.component';
 import { Page5Component } from './pages/page5/page5.component';
 import { Page6Component } from './pages/page6/page6.component';
 import { Page7Component } from './pages/page7/page7.component';
+import { Page8Component } from './pages/page8/page8.component';
+import { Page9Component } from './pages/page9/page9.component';
+import { Page10Component } from './pages/page10/page10.component';
+import { Page11Component } from './pages/page11/page11.component';
 
 export const routes: Routes = [
   { path: '', redirectTo: '/home', pathMatch: 'full' },
@@ -16,5 +20,9 @@ export const routes: Routes = [
   { path: 'page5', component: Page5Component },
   { path: 'page6', component: Page6Component },
   { path: 'page7', component: Page7Component },
+  { path: 'page8', component: Page8Component },
+  { path: 'page9', component: Page9Component },
+  { path: 'page10', component: Page10Component },
+  { path: 'page11', component: Page11Component },
   { path: '**', redirectTo: '/home' }
 ];

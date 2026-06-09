@@ -1,19 +1,26 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, TemplateRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
+import { BsModalService, BsModalRef, ModalModule } from 'ngx-bootstrap/modal';
 
 @Component({
   selector: 'app-page4',
   standalone: true,
-  imports: [CommonModule, NgxDatatableModule],
+  imports: [CommonModule, FormsModule, NgxDatatableModule, ModalModule],
+  providers: [BsModalService],
   templateUrl: './page4.component.html',
   styleUrls: ['./page4.component.css']
 })
 export class Page4Component implements OnInit {
   title = 'Page 4 - Data List';
   rows: any[] = [];
+  modalRef?: BsModalRef;
+  selectedRow: any = null;
+  editFormData = { title: '', subtitle: '' };
+  rowToDelete: any = null;
 
-  constructor() {
+  constructor(private modalService: BsModalService) {
     console.log('Page4Component constructor called');
   }
 
@@ -113,7 +120,35 @@ export class Page4Component implements OnInit {
     ];
   }
 
-  onTitleClick(row: any) {
-    console.log('Clicked on:', row.title);
+  onTitleClick(row: any, template: TemplateRef<any>) {
+    this.selectedRow = row;
+    this.editFormData = { title: row.title, subtitle: row.subtitle };
+    this.modalRef = this.modalService.show(template, { class: 'modal-md' });
+  }
+
+  closeModal() {
+    this.modalRef?.hide();
+  }
+
+  onSave() {
+    if (this.selectedRow) {
+      this.selectedRow.title = this.editFormData.title;
+      this.selectedRow.subtitle = this.editFormData.subtitle;
+      this.rows = [...this.rows];
+    }
+    this.closeModal();
+  }
+
+  onDelete(row: any, template: TemplateRef<any>) {
+    this.rowToDelete = row;
+    this.modalRef = this.modalService.show(template, { class: 'modal-sm' });
+  }
+
+  confirmDelete() {
+    if (this.rowToDelete) {
+      this.rows = this.rows.filter(r => r.id !== this.rowToDelete.id);
+      this.rowToDelete = null;
+    }
+    this.closeModal();
   }
 }
